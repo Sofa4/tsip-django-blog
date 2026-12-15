@@ -1,0 +1,23 @@
+{% extends 'blog/base.html' %}
+{% block title %}Книга отзывов{% endblock %}
+{% block content %}
+<article>
+  <h1>Книга отзывов</h1>
+  <p>Какая прогулка вам запомнилась?</p>
+  {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Отправить на проверку</button>
+  </form>
+  <h2>Отзывы читателей</h2>
+  {% for review in reviews %}
+    <section>
+      <strong>{{ review.full_name }}</strong>
+      <p>{{ review.text|linebreaksbr }}</p>
+    </section>
+  {% empty %}
+    <p>Опубликованных отзывов пока нет. Оставьте первый!</p>
+  {% endfor %}
+</article>
+{% endblock %}

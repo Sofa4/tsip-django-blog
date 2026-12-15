@@ -1,5 +1,9 @@
+from django.contrib import messages
 from django.http import Http404
-from django.shortcuts import render
+from django.shortcuts import redirect, render
+
+from .forms import ReviewForm
+from .models import Review
 
 POSTS = {
     'river': {
@@ -38,3 +42,15 @@ def post(request, slug):
     if slug not in POSTS:
         raise Http404('Запись не найдена')
     return render(request, 'blog/post.html', {'post': POSTS[slug]})
+
+
+def reviews(request):
+    form = ReviewForm(request.POST if request.method == 'POST' else None)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        messages.success(request, 'Спасибо! Отзыв появится после проверки администратором.')
+        return redirect('blog:reviews')
+    return render(request, 'blog/reviews.html', {
+        'form': form,
+        'reviews': Review.objects.filter(is_verified=True),
+    })

@@ -1,0 +1,21 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Прогулки{% endblock %} · По пути</title>
+  <link rel="stylesheet" href="{% static 'blog/style.css' %}">
+</head>
+<body>
+<header>
+  <a class="brand" href="{% url 'blog:home' %}">☀ По пути</a>
+  <nav>
+    <a href="{% url 'blog:home' %}">Главная</a>
+    <a href="{% url 'blog:about' %}">О блоге</a>
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer>По пути · Дневник городских прогулок</footer>
+</body>
+</html>

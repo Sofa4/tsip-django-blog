@@ -1,0 +1,17 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+{% block content %}
+<h1>Пешком по городу</h1>
+<p>Три маршрута для неспешной прогулки.</p>
+<section class="grid">
+{% for slug, post in posts.items %}
+  <a href="{% url 'blog:post' slug %}">
+    <img src="{% static post.image %}" alt="">
+    <small>{{ post.caption }}</small>
+    <h2>{{ post.title }}</h2>
+    <p>{{ post.intro }}</p>
+    <b>Читать →</b>
+  </a>
+{% endfor %}
+</section>
+{% endblock %}

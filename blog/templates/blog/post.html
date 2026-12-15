@@ -1,0 +1,13 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<article>
+  <a href="{% url 'blog:home' %}">← Все прогулки</a>
+  <h1>{{ post.title }}</h1>
+  <small>{{ post.caption }}</small>
+  <img src="{% static post.image %}" alt="">
+  <p><strong>{{ post.intro }}</strong></p>
+  {{ post.body|linebreaks }}
+</article>
+{% endblock %}
